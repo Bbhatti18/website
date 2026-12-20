@@ -14,9 +14,9 @@ import { JsonLd, breadcrumbLd, lodgingBusinessLd } from "@/lib/schema";
 import { MoonIcon, PinIcon, PortalIcon, ShieldIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Girls Hostel Near UMT Lahore",
+  title: "Girls Hostel Near UMT Lahore | Faisal Garden",
   description:
-    "Al Riwaaq Girls Hostel sits opposite UMT Lahore at 6-C Faisal Garden: quiet, supervised female-only residence with controlled entry, 10 PM quiet hours, and resident portal.",
+    "Looking for a girls hostel near UMT Lahore? Al Riwaaq Girls Hostel sits opposite the campus at 6-C Faisal Garden: supervised, female-only, controlled entry and quiet hours.",
   alternates: { canonical: "/girls-hostel-near-umt" },
   openGraph: {
     title: "Girls Hostel Near UMT Lahore | Al Riwaaq",

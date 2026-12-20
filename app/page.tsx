@@ -27,7 +27,7 @@ import {
 export const metadata: Metadata = {
   title: "Al Riwaaq Girls Hostel | Opposite UMT Lahore",
   description:
-    "Quiet, supervised female-only residence at 6-C Faisal Garden opposite UMT Lahore. Controlled entry, 10 PM quiet hours, backup power, Wi-Fi, and resident portal.",
+    "Girls hostel near UMT Lahore: Al Riwaaq Girls Hostel at 6-C Faisal Garden. Supervised female-only residence, controlled entry, 10 PM quiet hours, Wi-Fi and resident portal.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Al Riwaaq Girls Hostel | Opposite UMT Lahore",
