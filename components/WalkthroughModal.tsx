@@ -53,7 +53,7 @@ export function WalkthroughModal({
           playsInline
           preload="metadata"
         >
-          <source src="/media/hero.mp4" type="video/mp4" />
+          <source src="/media/hero.mp4?v=2" type="video/mp4" />
         </video>
       </div>
     </div>

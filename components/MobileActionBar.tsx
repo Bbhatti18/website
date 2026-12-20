@@ -7,10 +7,10 @@ export function MobileActionBar() {
     <div className="mobile-bar" role="region" aria-label="Quick actions">
       <a
         className="mobile-bar__btn mobile-bar__btn--wa"
-        href={waLink("Assalam-o-alaikum, I'd like to ask about room availability at Al Riwaaq Girls Hostel.")}
+        href={waLink("Assalam-o-alaikum, I'd like to inquire about Al Riwaaq Girls Hostel.")}
       >
         <WhatsAppIcon size={16} />
-        WhatsApp Us
+        WhatsApp
       </a>
       <Link className="mobile-bar__btn mobile-bar__btn--book" href="/#apply">
         Book a Visit

@@ -7,24 +7,24 @@ import { JsonLd, breadcrumbLd, faqPageLd } from "@/lib/schema";
 import { HOURS } from "@/lib/hostel";
 
 export const metadata: Metadata = {
-  title: "Admissions, Rules & FAQ | Al Riwaaq Girls Hostel UMT",
+  title: "Admissions, Rules & FAQ",
   description:
-    "Admission documents, security deposit and 30-day notice, utility billing, hostel timings and visitor rules at Al Riwaaq Girls Hostel near UMT Lahore.",
+    "Admission documents, security deposit and 30-day notice, utility billing, hostel timings and visitor rules at Al Riwaaq Girls Hostel opposite UMT Lahore.",
   alternates: { canonical: "/admissions" },
   openGraph: {
-    title: "Admissions, Rules & FAQ | Al Riwaaq Girls Hostel UMT",
+    title: "Admissions, Rules & FAQ | Al Riwaaq Girls Hostel",
     description:
       "Admission documents, deposit and notice policy, utility billing, timings and visitor rules at Al Riwaaq Girls Hostel, Lahore.",
     url: "/admissions",
     type: "website",
-    images: ["/og-default.svg"],
+    images: ["/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Admissions, Rules & FAQ | Al Riwaaq Girls Hostel UMT",
+    title: "Admissions, Rules & FAQ | Al Riwaaq Girls Hostel",
     description:
       "Admission documents, deposit and notice policy, utility billing, timings and visitor rules.",
-    images: ["/og-default.svg"],
+    images: ["/og-image.png"],
   },
 };
 
@@ -32,12 +32,12 @@ const steps = [
   {
     n: 1,
     title: "Inquire",
-    body: "Send the form or WhatsApp message with your preferred room tier.",
+    body: "Send the form or WhatsApp message to ask about availability.",
   },
   {
     n: 2,
     title: "Visit",
-    body: "Tour available rooms and facilities with management. Parents welcome.",
+    body: "Tour the hostel and facilities with management. Parents welcome.",
   },
   {
     n: 3,
@@ -52,7 +52,7 @@ const steps = [
   {
     n: 5,
     title: "Move in",
-    body: "Pay first month rent + deposit and get your instant PDF receipt.",
+    body: "Complete onboarding and get your instant PDF receipt.",
   },
 ];
 
@@ -188,11 +188,11 @@ export default function AdmissionsPage() {
       <section className="section section--sand" aria-labelledby="inquiry-h">
         <div className="shell apply__grid">
           <div>
-            <span className="eyebrow">Check Availability</span>
-            <h2 id="inquiry-h">Inquire about admission</h2>
+            <span className="eyebrow">Book a Visit</span>
+            <h2 id="inquiry-h">Get in touch</h2>
             <p className="lead">
-              Share your preferred room and move-in month and we will reply on
-              WhatsApp with availability.
+              Send your details and we will reply on WhatsApp to confirm a visit
+              or answer your question.
             </p>
           </div>
           <div className="apply__form">

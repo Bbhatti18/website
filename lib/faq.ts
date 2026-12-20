@@ -15,7 +15,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How are monthly rent and electricity, AC and geyser charges billed?",
-    a: "Rent is a fixed monthly amount per your room tier. Electricity and AC usage is metered per room and billed item by item each month, and optional winter geyser charges are billed when used. Every charge appears in an itemized invoice in your portal, so you always know exactly what you are paying for.",
+    a: "Rent is a fixed monthly amount. Electricity and AC usage is metered per room and billed item by item each month, and optional winter geyser charges are billed when used. Every charge appears in an itemized invoice in your resident portal (resident.alriwaaq.com), so you always know what you are paying for.",
   },
   {
     q: "What are the hostel entry and exit timings?",
@@ -27,15 +27,11 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How do monthly fee payments and receipts work?",
-    a: "Through the resident portal: you can verify your payment online and instantly download a PDF receipt for every payment, including rent and utility invoices. Payments are confirmed and recorded the same way each month, so there are no lost paper slips and no ambiguity.",
+    a: "Through the resident portal (resident.alriwaaq.com): you can verify your payment online and instantly download a PDF receipt for every payment, including rent and utility invoices. Payments are confirmed and recorded the same way each month, so there are no lost paper slips and no ambiguity.",
   },
   {
     q: "Is accommodation available for working women, or only for students?",
     a: "Both. Al Riwaaq Girls Hostel welcomes female university and college students as well as working women, all in a disciplined, female-only environment with the same safety and billing standards for everyone.",
-  },
-  {
-    q: "What room options and prices are available?",
-    a: "Shared rooms (3–5 sharing) start from PKR 13,000–14,000/month, 2-sharing rooms are PKR 15,000–17,000/month (our most popular tier), and single private rooms are PKR 28,000/month. AC and attached bathroom options are available; the security deposit is one month's rent.",
   },
   {
     q: "What are the quiet hours and conduct rules?",
@@ -43,6 +39,6 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How do I book a visit before admission?",
-    a: "Use the Book a Tour or Check Availability buttons anywhere on this site, or message us on WhatsApp. We will confirm a visiting slot, show you the room options and facilities, and explain the admission and billing process in person.",
+    a: "Use the Book a Visit form on this site, or message us on WhatsApp. We will confirm a visiting slot, show you the hostel and facilities, and explain the admission and billing process in person.",
   },
 ];

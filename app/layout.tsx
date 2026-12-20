@@ -9,57 +9,69 @@ import { SITE_URL, BRAND, ADDRESS_LINE } from "@/lib/hostel";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-inter",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BRAND} Near UMT Lahore | Safe AC Rooms from PKR 13,000`,
+    default: `${BRAND} | Opposite UMT Lahore`,
     template: `%s | ${BRAND}`,
   },
   description:
-    "Secure, quiet girls hostel at 6-C Faisal Garden opposite UMT Lahore: AC and attached-bath rooms from PKR 13,000/month, controlled entry, 10 PM quiet hours and transparent digital billing.",
+    "Quiet, supervised female-only residence at 6-C Faisal Garden opposite UMT Lahore. Controlled entry, 10 PM quiet hours, backup power, Wi-Fi, and resident portal.",
   applicationName: BRAND,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: BRAND,
-    title: `${BRAND} Near UMT Lahore | Safe AC Rooms from PKR 13,000`,
+    title: `${BRAND} | Opposite UMT Lahore`,
     description:
-      "Safe, study-friendly girls hostel opposite UMT Lahore with AC rooms from PKR 13,000, 10 PM quiet hours and transparent digital billing.",
+      "Quiet, supervised female-only residence opposite UMT Lahore with controlled entry, 10 PM quiet hours, and resident portal.",
     url: SITE_URL,
-    images: [{ url: "/og-default.svg", width: 1200, height: 630, alt: BRAND }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: BRAND }],
     locale: "en_PK",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BRAND} Near UMT Lahore | Safe AC Rooms from PKR 13,000`,
+    title: `${BRAND} | Opposite UMT Lahore`,
     description:
-      "Safe, study-friendly girls hostel opposite UMT Lahore with AC rooms from PKR 13,000, 10 PM quiet hours and transparent digital billing.",
-    images: ["/og-default.svg"],
+      "Quiet, supervised female-only residence opposite UMT Lahore with controlled entry, 10 PM quiet hours, and resident portal.",
+    images: ["/og-image.png"],
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D1517" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
+
+const THEME_INIT = `(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-PK" className={`${jakarta.variable} ${inter.variable}`}>
+    <html
+      lang="en-PK"
+      className={`${jakarta.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to main content

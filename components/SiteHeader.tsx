@@ -3,15 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  GOOGLE_RATING,
-  HOURS,
-  NAV_LINKS,
-  PHONE_DISPLAY,
-  telLink,
-  waLink,
-} from "@/lib/hostel";
+import { NAV_LINKS, PHONE_DISPLAY, waLink } from "@/lib/hostel";
 import { Wordmark } from "@/components/Wordmark";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { WhatsAppIcon } from "@/components/icons";
 
 export function SiteHeader() {
@@ -36,68 +30,64 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <>
-      <div className="top-strip">
-        <div className="shell top-strip__inner">
-          <div className="top-strip__group">
-            <span>6-C Faisal Garden, Opp. UMT Lahore</span>
-            <span className="top-strip__hide-sm">
-              Access {HOURS.access} &middot; Quiet Hours {HOURS.quiet}
-            </span>
-          </div>
-          <div className="top-strip__group">
-            <span>
-              &#9733; {GOOGLE_RATING.score} ({GOOGLE_RATING.count} Google Reviews)
-            </span>
-            <a href={telLink()}>Call {PHONE_DISPLAY}</a>
-          </div>
-        </div>
-      </div>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+      <div className="shell site-header__inner">
+        <Link
+          href="/"
+          className="site-header__brand"
+          aria-label="Al Riwaaq Girls Hostel home"
+        >
+          <Wordmark />
+        </Link>
 
-      <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-        <div className="shell site-header__inner">
-          <Link
-            href="/"
-            className="site-header__brand"
-            aria-label="Al Riwaaq Girls Hostel home"
-          >
-            <Wordmark />
-          </Link>
-
-          <nav className="site-nav" aria-label="Primary">
-            <ul>
-              {NAV_LINKS.map((l) => {
-                const basePath = l.href.split("#")[0] || "/";
-                const active = l.href.startsWith("/#")
-                  ? false
-                  : pathname === basePath;
-                return (
-                  <li key={l.href}>
+        <nav className="site-nav" aria-label="Primary">
+          <ul>
+            {NAV_LINKS.map((l) => {
+              const isExternal = "external" in l && l.external;
+              const basePath = l.href.split("#")[0] || "/";
+              const active = !isExternal && pathname === basePath;
+              return (
+                <li key={l.href}>
+                  {isExternal ? (
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {l.label}
+                    </a>
+                  ) : (
                     <Link
                       href={l.href}
                       className={active ? "is-active" : undefined}
                     >
                       {l.label}
                     </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-          <div className="site-header__actions">
-            <a
-              className="btn btn--outline btn--small"
-              href={waLink("Assalam-o-alaikum, I'd like to ask about room availability.")}
-            >
-              <WhatsAppIcon size={15} />
-              WhatsApp
-            </a>
-            <Link className="btn btn--primary btn--small" href="/#apply">
-              Book a Visit
-            </Link>
-          </div>
+        <div className="site-header__actions">
+          <ThemeToggle />
+          <a
+            className="btn btn--outline btn--small"
+            href={waLink(
+              "Assalam-o-alaikum, I'd like to inquire about Al Riwaaq Girls Hostel.",
+            )}
+          >
+            <WhatsAppIcon size={15} />
+            WhatsApp
+          </a>
+          <Link className="btn btn--primary btn--small" href="/#apply">
+            Book a Visit
+          </Link>
+        </div>
 
+        <div className="site-header__mobile-controls">
+          <ThemeToggle />
           <button
             className="menu-toggle"
             aria-expanded={open}
@@ -108,36 +98,52 @@ export function SiteHeader() {
             <span aria-hidden="true" data-open={open} />
           </button>
         </div>
+      </div>
 
-        <div id="mobile-menu" className="mobile-menu" hidden={!open}>
-          <nav aria-label="Mobile">
-            <ul>
-              {NAV_LINKS.map((l) => (
+      <div id="mobile-menu" className="mobile-menu" hidden={!open}>
+        <nav aria-label="Mobile">
+          <ul>
+            {NAV_LINKS.map((l) => {
+              const isExternal = "external" in l && l.external;
+              return (
                 <li key={l.href}>
-                  <Link href={l.href} onClick={() => setOpen(false)}>
-                    {l.label}
-                  </Link>
+                  {isExternal ? (
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpen(false)}
+                    >
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link href={l.href} onClick={() => setOpen(false)}>
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="mobile-menu__actions">
-            <a
-              className="btn btn--outline"
-              href={waLink("Assalam-o-alaikum, I'd like to ask about room availability.")}
-            >
-              WhatsApp {PHONE_DISPLAY}
-            </a>
-            <Link
-              className="btn btn--primary"
-              href="/#apply"
-              onClick={() => setOpen(false)}
-            >
-              Book a Visit / Apply
-            </Link>
-          </div>
+              );
+            })}
+          </ul>
+        </nav>
+        <div className="mobile-menu__actions">
+          <a
+            className="btn btn--outline"
+            href={waLink(
+              "Assalam-o-alaikum, I'd like to inquire about Al Riwaaq Girls Hostel.",
+            )}
+          >
+            WhatsApp {PHONE_DISPLAY}
+          </a>
+          <Link
+            className="btn btn--primary"
+            href="/#apply"
+            onClick={() => setOpen(false)}
+          >
+            Book a Visit
+          </Link>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 }

@@ -4,36 +4,35 @@ import { ContactForm } from "@/components/ContactForm";
 import { MapVisual } from "@/components/MapVisual";
 import {
   ADDRESS_LINE,
-  CAMPUSES,
   EMAIL,
   FACEBOOK_URL,
   HOURS,
-  NEARBY,
   PHONE_DISPLAY,
+  PORTAL_URL,
   SECONDARY_PHONES,
   telLink,
 } from "@/lib/hostel";
 import { JsonLd, breadcrumbLd, lodgingBusinessLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Location & Contact | Al Riwaaq Girls Hostel Lahore",
+  title: "Contact & Location",
   description:
-    "Find Al Riwaaq Girls Hostel at 6-C Block C-1 Phase 1 Faisal Garden opposite UMT Lahore: Google Map, phone, WhatsApp and email to book a visit.",
+    "Address, Google Map, phone, WhatsApp, email, and resident portal link for Al Riwaaq Girls Hostel at 6-C Block C-1 Phase 1 Faisal Garden opposite UMT Lahore.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Location & Contact | Al Riwaaq Girls Hostel Lahore",
+    title: "Contact & Location | Al Riwaaq Girls Hostel",
     description:
-      "Address, map, nearby campuses and contact details for Al Riwaaq Girls Hostel in Faisal Garden, Lahore.",
+      "Address, map, and contact details for Al Riwaaq Girls Hostel in Faisal Garden, Lahore.",
     url: "/contact",
     type: "website",
-    images: ["/og-default.svg"],
+    images: ["/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Location & Contact | Al Riwaaq Girls Hostel Lahore",
+    title: "Contact & Location | Al Riwaaq Girls Hostel",
     description:
-      "Address, map, nearby campuses and contact details for Al Riwaaq Girls Hostel in Lahore.",
-    images: ["/og-default.svg"],
+      "Address, map, and contact details for Al Riwaaq Girls Hostel in Lahore.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -44,7 +43,7 @@ export default function ContactPage() {
         data={[
           breadcrumbLd([
             { name: "Home", path: "/" },
-            { name: "Location & Contact", path: "/contact" },
+            { name: "Contact", path: "/contact" },
           ]),
           lodgingBusinessLd(),
         ]}
@@ -57,10 +56,10 @@ export default function ContactPage() {
               <li>
                 <Link href="/">Home</Link>
               </li>
-              <li aria-current="page">Location &amp; Contact</li>
+              <li aria-current="page">Contact</li>
             </ol>
           </nav>
-          <h1>Location &amp; contact: Al Riwaaq Girls Hostel, Faisal Garden</h1>
+          <h1>Contact &amp; location</h1>
           <p className="lead">{ADDRESS_LINE}</p>
         </div>
       </header>
@@ -74,7 +73,7 @@ export default function ContactPage() {
             <MapVisual />
 
             <div className="contact-nap card">
-              <h2>Contact details</h2>
+              <h2>Details</h2>
               <dl>
                 <div>
                   <dt>Address</dt>
@@ -94,6 +93,14 @@ export default function ContactPage() {
                   </dd>
                 </div>
                 <div>
+                  <dt>Resident Portal</dt>
+                  <dd>
+                    <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer">
+                      resident.alriwaaq.com
+                    </a>
+                  </dd>
+                </div>
+                <div>
                   <dt>Facebook</dt>
                   <dd>
                     <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
@@ -103,35 +110,15 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <dt>Visiting Hours</dt>
-                  <dd>By prior arrangement ({HOURS.access})</dd>
+                  <dd>By arrangement ({HOURS.access})</dd>
                 </div>
               </dl>
             </div>
           </div>
 
-          <div>
-            <span className="eyebrow">Nearby Campuses</span>
-            <h2>Opposite UMT &amp; nearby institutes</h2>
-            <ul className="campus-list">
-              {CAMPUSES.map((c) => (
-                <li key={c.name}>
-                  <span>{c.name}</span>
-                  <span className="badge badge--teal">{c.commute}</span>
-                </li>
-              ))}
-            </ul>
-            <ul className="nearby-list">
-              {NEARBY.map((n) => (
-                <li key={n.name}>
-                  <strong>{n.name}:</strong> {n.detail}
-                </li>
-              ))}
-            </ul>
-
-            <div className="apply__form" style={{ marginTop: "1.4rem" }}>
-              <h2>Book a visit or ask a question</h2>
-              <ContactForm />
-            </div>
+          <div className="apply__form">
+            <h2>Book a visit or ask a question</h2>
+            <ContactForm />
           </div>
         </div>
       </section>
