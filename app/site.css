@@ -760,7 +760,7 @@
   color: var(--ink);
 }
 
-.highlight-item span {
+.highlight-item > div > span {
   display: block;
   font-size: 0.83rem;
   color: var(--ink-soft);
